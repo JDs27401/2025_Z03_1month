@@ -23,6 +23,7 @@ public class SimpleMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
     }
 
     // Update is called once per frame
