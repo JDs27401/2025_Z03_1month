@@ -10,6 +10,6 @@ public class CoinConfig : ScriptableObject
     public String Name; 
     [TextArea] public String Description;
     public Sprite UISprite;
-    public int pointsAmount;
+    public int pointsAmount = 100;
 
 }

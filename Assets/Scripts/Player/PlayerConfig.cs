@@ -8,7 +8,14 @@ namespace Player
     public class PlayerConfig : ScriptableObject
     {
         public int health;
+        public int points;
+        public int collectedCoins;
         public float gravityScale = 4;
+
+        void Awake()
+        {
+            
+        }
         // Start is called before the first frame update
         void Start()
         {
