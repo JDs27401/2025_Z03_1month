@@ -7,7 +7,7 @@ public class SimpleMovement : MonoBehaviour
     private Rigidbody2D rb;
     
     [SerializeField] private float moveSpeed;
-    private float move;
+    private float horizontal; //variable responsible for tracking which side player is looking
 
 
     [SerializeField] private float jumpForce = 20;
@@ -15,11 +15,13 @@ public class SimpleMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck; //variable for collision reference
     [SerializeField] private LayerMask groundMask; //variable for Layer type to be perceived as "ground". I added custom one called "groud"
     
-    [SerializeField] private float dashForce = 1000;
-    private bool dash;
+    private bool canDash = true; //used to track if player already dashed - used to block and unblock it
+    private bool isDashing;
+    [SerializeField] private float dashForce = 24f;
+    [SerializeField] private float dashTime = 0.2f;
+    [SerializeField] private float dashCooldown = 2f;
 
     // Start is called before the first frame update
-
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -29,21 +31,18 @@ public class SimpleMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        move = Input.GetAxis("Horizontal");
-        rb.velocity = new Vector2(move * moveSpeed, rb.velocity.y);
-
-        if (IsGrounded() && !Input.GetButton("Fire3"))
+        if (isDashing)
         {
-            dash = true;
+            return; //prevents player from moving during dash
         }
+        
+        horizontal = Input.GetAxis("Horizontal");
+        rb.velocity = new Vector2(horizontal * moveSpeed, rb.velocity.y);
 
-        if (Input.GetButtonDown("Fire3") && rb.velocity.x != 0 && !IsGrounded() && dash)
+        /*if (IsGrounded() && !Input.GetKeyDown(KeyCode.LeftShift))
         {
-            // rb.velocity = new Vector2(rb.velocity.x * dashForce, rb.velocity.y);
-            rb.AddForce(new Vector2(rb.velocity.x * dashForce, rb.velocity.y));
-            dash = !dash;
-            // print("Dash input test works");
-        }
+            canDash = true;
+        }*/
 
         if (IsGrounded() && !Input.GetButton("Jump"))
         {
@@ -57,10 +56,23 @@ public class SimpleMovement : MonoBehaviour
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 doubleJump = !doubleJump;
             }
-            // rb.AddForce(new Vector2(rb.velocity.x, jumpForce));
         }
-        
-        
+            
+        if (Input.GetKeyDown(KeyCode.LeftShift) && canDash)
+        {
+            StartCoroutine(Dash());
+        }
+    }
+    
+    private IEnumerator Dash()
+    {
+        canDash = false;
+        isDashing = true;
+        rb.velocity = new Vector2(transform.localScale.x * dashForce * horizontal, 0f);
+        yield return new WaitForSeconds(dashTime);
+        isDashing = false;
+        yield return new WaitForSeconds(dashCooldown);
+        canDash = true;
     }
 
     private bool IsGrounded()

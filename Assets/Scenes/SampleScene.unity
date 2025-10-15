@@ -156,12 +156,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 7
-  jumpForce: 20
+  jumpForce: 16
   groundCheck: {fileID: 578531843}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  dashForce: 1000
+  dashForce: 24
+  dashTime: 0.2
+  dashCooldown: 2
 --- !u!50 &48621713
 Rigidbody2D:
   serializedVersion: 4
