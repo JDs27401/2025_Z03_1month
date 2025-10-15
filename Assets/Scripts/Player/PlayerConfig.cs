@@ -9,6 +9,7 @@ namespace Player
     {
         public int health;
         public int points;
+        public bool possessesKey;
         public int collectedCoins;
         public float gravityScale = 4;
 

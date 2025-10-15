@@ -11,5 +11,4 @@ public class CoinConfig : ScriptableObject
     [TextArea] public String Description;
     public Sprite UISprite;
     public int pointsAmount = 100;
-
 }
