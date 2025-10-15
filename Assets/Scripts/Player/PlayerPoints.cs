@@ -7,17 +7,20 @@ using UnityEngine;
 public class PlayerPoints : MonoBehaviour
 {
     [SerializeField] private PlayerConfig _playerConfig;
-    [SerializeField] private CoinConfig _coinConfig;
     // [SerializeField] private int _points;
+
     
-    // private void Awake()
+
+    // public void Awake()
     // {
-    //     _points = _playerConfig.points;
+    //     _playerConfig.points = 0;
+    //     _playerConfig.collectedCoins = 0;
     // }
 
-    public void Awake()
+    public void OnApplicationQuit()
     {
         _playerConfig.points = 0;
+        _playerConfig.possessesKey = false;
         _playerConfig.collectedCoins = 0;
     }
 
@@ -29,5 +32,10 @@ public class PlayerPoints : MonoBehaviour
     public void addCollectedCoin()
     {
         _playerConfig.collectedCoins++;
+    }
+
+    public void addKey()
+    {
+        _playerConfig.possessesKey = true;
     }
 }
