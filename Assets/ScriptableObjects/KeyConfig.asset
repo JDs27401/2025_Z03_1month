@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed2a0cc1146146d4a9989954169faefa, type: 3}
   m_Name: KeyConfig
   m_EditorClassIdentifier: 
-  Name: 
-  Description: 
-  UISprite: {fileID: 0}
+  Name: Key
+  Description: Key which is used for opening chests.
+  UISprite: {fileID: 21300000, guid: 87fa83a5739665d4f982b401f07d6431, type: 3}
