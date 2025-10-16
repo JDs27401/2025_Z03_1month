@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,6 +24,9 @@ public class SimpleMovement : MonoBehaviour
     
     //used for Player Sprite flipping on X axis
     private SpriteRenderer _sr; 
+    
+    //used for changing animations
+    private Animator _animator;
 
     // Start is called before the first frame update
     void Start()
@@ -31,6 +35,7 @@ public class SimpleMovement : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
         
         _sr = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -69,6 +74,9 @@ public class SimpleMovement : MonoBehaviour
         }
         
         Flip();
+        
+        _animator.SetFloat("XInputAbs", Math.Abs(horizontal));
+        _animator.SetBool("isGrounded", IsGrounded());
     }
 
     //Method used to determine if Player sprite should be flipped or no
