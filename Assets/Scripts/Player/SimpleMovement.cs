@@ -20,12 +20,17 @@ public class SimpleMovement : MonoBehaviour
     [SerializeField] private float dashForce = 24f;
     [SerializeField] private float dashTime = 0.2f;
     [SerializeField] private float dashCooldown = 2f;
+    
+    //used for Player Sprite flipping on X axis
+    private SpriteRenderer _sr; 
 
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
+        
+        _sr = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -62,6 +67,18 @@ public class SimpleMovement : MonoBehaviour
         {
             StartCoroutine(Dash());
         }
+        
+        Flip();
+    }
+
+    //Method used to determine if Player sprite should be flipped or no
+    private void Flip()
+    {
+        if (horizontal > 0)
+            _sr.flipX = false;
+        else if (horizontal < 0)
+            _sr.flipX = true;
+        
     }
     
     private IEnumerator Dash()
