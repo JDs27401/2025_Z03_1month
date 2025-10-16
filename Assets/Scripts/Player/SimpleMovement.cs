@@ -20,10 +20,12 @@ public class SimpleMovement : MonoBehaviour
     [SerializeField] private float dashForce = 24f;
     [SerializeField] private float dashTime = 0.2f;
     [SerializeField] private float dashCooldown = 2f;
+    [SerializeField] private GameObject GOPanel; //variable to hold reference to UI panel
 
     // Start is called before the first frame update
     void Start()
     {
+        GOPanel.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
         rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
     }
@@ -78,5 +80,14 @@ public class SimpleMovement : MonoBehaviour
     private bool IsGrounded()
     {
         return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundMask);
+    }
+
+    private void OnCollisionEnter2D(Collision2D col)
+    {
+        if (col.gameObject.CompareTag("Spike"))
+        {
+            Destroy(gameObject);
+            GOPanel.SetActive(true);
+        }
     }
 }
