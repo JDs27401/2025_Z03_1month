@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,12 +21,21 @@ public class SimpleMovement : MonoBehaviour
     [SerializeField] private float dashForce = 24f;
     [SerializeField] private float dashTime = 0.2f;
     [SerializeField] private float dashCooldown = 2f;
+    
+    //used for Player Sprite flipping on X axis
+    private SpriteRenderer _sr; 
+    
+    //used for changing animations
+    private Animator _animator;
 
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
+        
+        _sr = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -48,7 +58,7 @@ public class SimpleMovement : MonoBehaviour
         {
             doubleJump = false;
         }
-
+        
         if (Input.GetButtonDown("Jump"))
         {
             if (IsGrounded() || doubleJump)
@@ -62,6 +72,21 @@ public class SimpleMovement : MonoBehaviour
         {
             StartCoroutine(Dash());
         }
+        
+        Flip();
+        
+        _animator.SetFloat("XInputAbs", Math.Abs(horizontal));
+        _animator.SetBool("isGrounded", IsGrounded());
+    }
+
+    //Method used to determine if Player sprite should be flipped or no
+    private void Flip()
+    {
+        if (horizontal > 0)
+            _sr.flipX = false;
+        else if (horizontal < 0)
+            _sr.flipX = true;
+        
     }
     
     private IEnumerator Dash()
