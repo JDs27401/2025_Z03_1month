@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: debd11337b494a2f81490d9813c8a669, type: 3}
   m_Name: DiamondConfig
   m_EditorClassIdentifier: 
-  Name: 
-  Description: 
-  UISprite: {fileID: 0}
+  Name: Diamond
+  Description: Diamond which after being collected, awards Player with 500 points.
+  UISprite: {fileID: 21300000, guid: 8e128ea276151bd4b85f775cffc01de9, type: 3}
   pointsAmount: 500
