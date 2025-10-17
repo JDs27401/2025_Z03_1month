@@ -5,19 +5,19 @@ using UnityEngine;
 
 public class SimpleMovement : MonoBehaviour
 {
-    private Rigidbody2D rb;
+    private Rigidbody2D _rb;
     
     [SerializeField] private float moveSpeed;
-    private float horizontal; //variable responsible for tracking which side player is looking
+    private float _horizontal; //variable responsible for tracking which side player is looking
 
 
     [SerializeField] private float jumpForce = 20;
-    private bool doubleJump;
+    private bool _doubleJump;
     [SerializeField] private Transform groundCheck; //variable for collision reference
     [SerializeField] private LayerMask groundMask; //variable for Layer type to be perceived as "ground". I added custom one called "groud"
     
-    private bool canDash = true; //used to track if player already dashed - used to block and unblock it
-    private bool isDashing;
+    private bool _canDash = true; //used to track if player already dashed - used to block and unblock it
+    private bool _isDashing;
     [SerializeField] private float dashForce = 24f;
     [SerializeField] private float dashTime = 0.2f;
     [SerializeField] private float dashCooldown = 2f;
@@ -31,73 +31,80 @@ public class SimpleMovement : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
+        _rb = GetComponent<Rigidbody2D>();
+        _rb.constraints = RigidbodyConstraints2D.FreezeRotation; //freezing sprites rotation
         
         _sr = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+        
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (isDashing)
+        if (_isDashing)
         {
             return; //prevents player from moving during dash
         }
         
-        horizontal = Input.GetAxis("Horizontal");
-        rb.velocity = new Vector2(horizontal * moveSpeed, rb.velocity.y);
+        _horizontal = Input.GetAxis("Horizontal");
+        _rb.velocity = new Vector2(_horizontal * moveSpeed, _rb.velocity.y);
 
         /*if (IsGrounded() && !Input.GetKeyDown(KeyCode.LeftShift))
         {
             canDash = true;
         }*/
 
-        if (IsGrounded() && !Input.GetButton("Jump"))
+        if (IsGrounded())
         {
-            doubleJump = false;
+            _doubleJump = true;
         }
-        
-        if (Input.GetButtonDown("Jump"))
+
+        if (Input.GetButtonUp("Jump"))
         {
-            if (IsGrounded() || doubleJump)
+            if (IsGrounded())
             {
-                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
-                doubleJump = !doubleJump;
+                _rb.velocity = new Vector2(_rb.velocity.x, jumpForce);
+            }
+
+            if (_doubleJump && !IsGrounded())
+            {
+                _rb.velocity = new Vector2(_rb.velocity.x, jumpForce);
+                _doubleJump = false;
             }
         }
             
-        if (Input.GetKeyDown(KeyCode.LeftShift) && canDash)
+        if (Input.GetKeyDown(KeyCode.LeftShift) && _canDash)
         {
             StartCoroutine(Dash());
         }
         
         Flip();
         
-        _animator.SetFloat("XInputAbs", Math.Abs(horizontal));
+        _animator.SetFloat("XInputAbs", Math.Abs(_horizontal));
         _animator.SetBool("isGrounded", IsGrounded());
     }
 
     //Method used to determine if Player sprite should be flipped or no
     private void Flip()
     {
-        if (horizontal > 0)
+        if (_horizontal > 0)
             _sr.flipX = false;
-        else if (horizontal < 0)
+        else if (_horizontal < 0)
             _sr.flipX = true;
         
     }
     
     private IEnumerator Dash()
     {
-        canDash = false;
-        isDashing = true;
-        rb.velocity = new Vector2(transform.localScale.x * dashForce * horizontal, 0f);
+        _canDash = false;
+        _isDashing = true;
+        _rb.velocity = new Vector2(transform.localScale.x * dashForce * _horizontal, 0f);
         yield return new WaitForSeconds(dashTime);
-        isDashing = false;
+        _isDashing = false;
         yield return new WaitForSeconds(dashCooldown);
-        canDash = true;
+        _canDash = true;
     }
 
     private bool IsGrounded()
