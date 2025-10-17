@@ -58,7 +58,7 @@ public class SimpleMovement : MonoBehaviour
         {
             doubleJump = false;
         }
-
+        
         if (Input.GetButtonDown("Jump"))
         {
             if (IsGrounded() || doubleJump)
