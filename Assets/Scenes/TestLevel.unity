@@ -2904,6 +2904,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba32159df57e0b4c8c4b2ad6d995b97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _playerConfig: {fileID: 11400000, guid: 94651f61285840544b880226f1ecfcb8, type: 2}
 --- !u!1 &1045072855
 GameObject:
   m_ObjectHideFlags: 0
@@ -3377,6 +3378,14 @@ PrefabInstance:
     - target: {fileID: 6576242774061445177, guid: fe61756c8696d0446a28e29fafa873d0, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6576242774061445177, guid: fe61756c8696d0446a28e29fafa873d0, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7945621294253726129, guid: fe61756c8696d0446a28e29fafa873d0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.116
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
