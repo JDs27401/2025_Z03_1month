@@ -19,7 +19,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if (transform.position.y < deathY)
         {
-            Destroy(gameObject);
+            GameOver(gameObject, GameOverPanel);
         }
     }
 
@@ -27,9 +27,13 @@ public class PlayerDeath : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Spike"))
         {
-            Destroy(gameObject);
-            GameOverPanel.SetActive(true);
+            GameOver(gameObject, GameOverPanel);
         }
     }
     
+    void GameOver(GameObject player, GameObject gameOverPanel)
+    {
+        Destroy(player);
+        gameOverPanel.SetActive(true);
+    }
 }
