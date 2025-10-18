@@ -89,7 +89,7 @@ public class SimpleMovement : MonoBehaviour
     
     private void FixedUpdate()
     {
-        if (_movingPlatform != null)
+        if (!ReferenceEquals(_movingPlatform, null)) //changed from if(_movingPlatform == null
         {
             _rb.position += (Vector2)_movingPlatform.platformVelocity * Time.fixedDeltaTime;
         }
