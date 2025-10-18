@@ -6,6 +6,7 @@ using UnityEngine;
 public class SimpleMovement : MonoBehaviour
 {
     private Rigidbody2D _rb;
+    private MovingPlatform _movingPlatform;
     
     [SerializeField] private float moveSpeed;
     private float _horizontal; //variable responsible for tracking which side player is looking
@@ -84,6 +85,30 @@ public class SimpleMovement : MonoBehaviour
         
         _animator.SetFloat("XInputAbs", Math.Abs(_horizontal));
         _animator.SetBool("isGrounded", IsGrounded());
+    }
+    
+    private void FixedUpdate()
+    {
+        if (_movingPlatform != null)
+        {
+            _rb.position += (Vector2)_movingPlatform.platformVelocity * Time.fixedDeltaTime;
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Platform"))
+        {
+            _movingPlatform = collision.gameObject.GetComponent<MovingPlatform>();
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Platform")) //in-game platform has to have "Platform" tag added
+        {
+            _movingPlatform = null;
+        }
     }
 
     //Method used to determine if Player sprite should be flipped or no
