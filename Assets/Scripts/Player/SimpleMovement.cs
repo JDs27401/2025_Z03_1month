@@ -62,7 +62,7 @@ public class SimpleMovement : MonoBehaviour
             _doubleJump = true;
         }
 
-        if (Input.GetButtonUp("Jump"))
+        if (Input.GetButtonDown("Jump"))
         {
             if (IsGrounded())
             {
@@ -76,7 +76,7 @@ public class SimpleMovement : MonoBehaviour
             }
         }
             
-        if (Input.GetKeyDown(KeyCode.LeftShift) && _canDash)
+        if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetButton("Horizontal") && _canDash) //fix for dashing in place
         {
             StartCoroutine(Dash());
         }
