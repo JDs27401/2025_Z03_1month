@@ -81,7 +81,7 @@ GameObject:
   - component: {fileID: 3417741469533647113}
   m_Layer: 6
   m_Name: Platforms (32x32)_7
-  m_TagString: Platform
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -142,7 +142,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 878433508, guid: 69e7d02dd101fe54c8fdf172e9f5316d, type: 3}
+  m_Sprite: {fileID: 66809069, guid: af34534df0eba0e48be37b62ab270fe7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -272,7 +272,7 @@ EdgeCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.51}
+  m_Offset: {x: 0, y: 0.55}
   m_EdgeRadius: 0
   m_Points:
   - {x: -0.5, y: 0}
