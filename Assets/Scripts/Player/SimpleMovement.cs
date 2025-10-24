@@ -38,6 +38,10 @@ public class SimpleMovement : MonoBehaviour
         _sr = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
         
+        PhysicsMaterial2D mat = new PhysicsMaterial2D(); //this and next 2 lines prevents player from sticking to walls
+        mat.bounciness = 0f;
+        mat.friction = 0f;
+        
         
     }
 
@@ -46,7 +50,10 @@ public class SimpleMovement : MonoBehaviour
     {
         if (_isDashing)
         {
-            return; //prevents player from moving during dash
+            if (!Input.GetButtonDown("Jump")) //but allows player to jump during dash
+            {
+                return; //prevents player from moving during dash    
+            }
         }
         
         _horizontal = Input.GetAxis("Horizontal");

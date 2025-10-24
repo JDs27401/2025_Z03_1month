@@ -5,8 +5,7 @@ using UnityEngine;
 
 public class PatrollingEnemy : MovingPlatform
 {
-    private SpriteRenderer _sr;
-    private Animator _animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     private Rigidbody2D _rb;
     
     [SerializeField] private Collider2D edge; //has to be referenced in the editor
@@ -23,18 +22,7 @@ public class PatrollingEnemy : MovingPlatform
     {
         base.FixedUpdate();
         
-        if (Vector2.Distance(transform.position, pointA.position) < 0.2f)
-        {
-            _horizontal = -1f;
-        }
-
-        if (Vector2.Distance(transform.position, pointB.position) < 0.2f)
-        {
-            _horizontal = 1f;
-        }
-        // Flip();
-        
-        // _animator.SetFloat("XInputAbs", Math.Abs(_horizontal));
+        spriteRenderer.flipX = _horizontal < 0; //references _horizontal variable from the MovingPlatform.cs in order to flip sprite
     }
     
     private void OnCollisionEnter2D(Collision2D collision)
@@ -46,25 +34,11 @@ public class PatrollingEnemy : MovingPlatform
         }
         
         Collider2D thisCollider = collision.otherCollider;
-
-        //checking if collision was on top of the object
+        
         if (thisCollider == edge)
         {
             Debug.Log("Gracz trafił w głowę przeciwnika!");
             Destroy(gameObject);
         }
-        
-        // if (thisCollider == box)
-        // {
-        //     PlayerDeath.GameOver(collision.gameObject, gameOverPanel);
-        // }
-    }
-    
-    private void Flip()
-    {
-        if (_horizontal > 0)
-            _sr.flipX = false;
-        else if (_horizontal < 0)
-            _sr.flipX = true;
     }
 }

@@ -30,11 +30,13 @@ public class MovingPlatform : MonoBehaviour
         if (Vector2.Distance(transform.position, pointA.position) < 0.2f)
         {
             _targetPosition = pointB.position;
+            _horizontal = -1f;
         }
 
         if (Vector2.Distance(transform.position, pointB.position) < 0.2f)
         {
             _targetPosition = pointA.position;
+            _horizontal = 1f;
         }
         
         transform.position = Vector3.MoveTowards(transform.position, _targetPosition, speed * Time.deltaTime);
