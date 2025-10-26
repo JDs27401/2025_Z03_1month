@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 3127694523907621400}
   m_Layer: 0
   m_Name: VerticalPlatform
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 1465319030421564820}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.962297, y: 5.8931293, z: 0.0658373}
+  m_LocalPosition: {x: -1.3274568, y: 2.147859, z: 0.0658373}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -81,7 +81,7 @@ GameObject:
   - component: {fileID: 3417741469533647113}
   m_Layer: 6
   m_Name: Platforms (32x32)_7
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -162,7 +162,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 2108458547357690065}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 4a7ecc09d84c7f544a0f90bfb4ebda17, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
