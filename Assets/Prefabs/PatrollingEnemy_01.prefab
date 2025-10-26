@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 250999139131482904}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.805752, y: 4.896963, z: -0.02782124}
+  m_LocalPosition: {x: 10.805752, y: -2.6030374, z: -0.02782124}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -138,9 +138,6 @@ MonoBehaviour:
   speed: 1
   pointA: {fileID: 5021931417811440933}
   pointB: {fileID: 7257560571418039852}
-  spriteRenderer: {fileID: 6220799083178873151}
-  edge: {fileID: 6008552265342120713}
-  box: {fileID: 0}
 --- !u!68 &6008552265342120713
 EdgeCollider2D:
   m_ObjectHideFlags: 0
