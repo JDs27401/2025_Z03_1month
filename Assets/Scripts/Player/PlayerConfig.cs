@@ -29,5 +29,10 @@ namespace Player
         {
         
         }
+
+        public void DealDamage(int damage)
+        {
+            health -= damage;
+        }
     }    
 }

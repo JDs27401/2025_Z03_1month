@@ -161,6 +161,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2869600199549553679, guid: fe61756c8696d0446a28e29fafa873d0, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 11400000, guid: 94651f61285840544b880226f1ecfcb8, type: 2}
     - target: {fileID: 4998470151036861259, guid: fe61756c8696d0446a28e29fafa873d0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.06720352
@@ -317,6 +321,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 882017112352931985, guid: e6426d4514955114ab92e99a245539db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7263629877298945844, guid: e6426d4514955114ab92e99a245539db, type: 3}
+      propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
