@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Player;
 using UnityEngine;
 
 public class PlayerDeath : MonoBehaviour
@@ -7,6 +9,8 @@ public class PlayerDeath : MonoBehaviour
     [SerializeField] private float deathY = -5f;
 
     [SerializeField] private GameObject GameOverPanel;
+    
+    [SerializeField] private PlayerConfig player;
 
     // Start is called before the first frame update
     void Start()
@@ -21,6 +25,7 @@ public class PlayerDeath : MonoBehaviour
         {
             GameOver(gameObject, GameOverPanel);
         }
+        Debug.Log(player.health);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -36,7 +41,14 @@ public class PlayerDeath : MonoBehaviour
             {
                 return;
             }
-            GameOver(gameObject, GameOverPanel);
+            
+            player.DealDamage(collision.gameObject.GetComponent<PatrollingEnemy>().GetDamage());
+            Debug.Log(player.health);
+            
+            if (player.health <= 0)
+            {
+                GameOver(gameObject, GameOverPanel);
+            }
         }
     }
     
