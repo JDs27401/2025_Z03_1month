@@ -9,6 +9,7 @@ public abstract class Collectible : MonoBehaviour
 
    private void OnTriggerEnter2D(Collider2D other)
    {
-      Collect();
+      if (other.CompareTag("Player"))
+         Collect();
    }
 }

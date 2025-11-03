@@ -13,6 +13,7 @@ namespace Player
         public bool possessesKey;
         public int collectedCoins;
         public float gravityScale = 4;
+        public bool hasSword;
 
         void Awake()
         {
