@@ -6,21 +6,23 @@ using UnityEngine.Serialization;
 
 public class MovingPlatform : MonoBehaviour
 {
-    [SerializeField] private float speed; //platform speed
-    [SerializeField] private Transform pointA, pointB; //platform will move between these points -> need to be added in editor
-    private Vector3 _targetPosition;
-    private Vector3 _lastPosition;
+    [SerializeField] protected float speed; //platform speed
+    [SerializeField] protected Transform pointA, pointB; //platform will move between these points -> need to be added in editor
+    protected Vector3 _targetPosition;
+    protected Vector3 _lastPosition;
     public Vector3 platformVelocity {get; private set;}
 
+    protected float _horizontal;
+
     // Start is called before the first frame update
-    void Start()
+    protected void Start()
     {
         _targetPosition = pointA.position; //used to set to which side platform will move first
         _lastPosition = transform.position;
     }
 
     // Update is called once per frame
-    void Update()
+    protected void FixedUpdate()
     {
         platformVelocity = (transform.position - _lastPosition) / Time.deltaTime;
         _lastPosition = transform.position;
@@ -28,11 +30,13 @@ public class MovingPlatform : MonoBehaviour
         if (Vector2.Distance(transform.position, pointA.position) < 0.2f)
         {
             _targetPosition = pointB.position;
+            _horizontal = -1f;
         }
 
         if (Vector2.Distance(transform.position, pointB.position) < 0.2f)
         {
             _targetPosition = pointA.position;
+            _horizontal = 1f;
         }
         
         transform.position = Vector3.MoveTowards(transform.position, _targetPosition, speed * Time.deltaTime);

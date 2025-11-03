@@ -6,7 +6,7 @@ public class PlayerDeath : MonoBehaviour
 {
     [SerializeField] private float deathY = -5f;
 
-    public GameObject GameOverPanel;
+    [SerializeField] private GameObject GameOverPanel;
 
     // Start is called before the first frame update
     void Start()
@@ -29,9 +29,20 @@ public class PlayerDeath : MonoBehaviour
         {
             GameOver(gameObject, GameOverPanel);
         }
+        
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            if (collision.collider is EdgeCollider2D)
+            {
+                return;
+            }
+            GameOver(gameObject, GameOverPanel);
+        }
     }
     
-    void GameOver(GameObject player, GameObject gameOverPanel)
+    //exposed the method as public and changed to static in order to use it in PatrollingEnemy class
+    // public static void GameOver(GameObject player, GameObject gameOverPanel)
+    private void GameOver(GameObject player, GameObject gameOverPanel)
     {
         Destroy(player);
         gameOverPanel.SetActive(true);

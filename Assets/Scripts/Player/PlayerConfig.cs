@@ -7,8 +7,9 @@ namespace Player
     [CreateAssetMenu(fileName = "PlayerConfig", menuName = "ScriptableObjects/PlayerConfig")]
     public class PlayerConfig : ScriptableObject
     {
-        public int health;
+        public int health = 500;
         public int points;
+        public int healthPotionPossessed;
         public bool possessesKey;
         public int collectedCoins;
         public float gravityScale = 4;
