@@ -22,7 +22,6 @@ namespace Player
         private float cooldownTimer = 0f;
 
         private Animator animator;
-        [SerializeField] private string attackAnimationName = "sword_attack";
         
         private GameObject currentSword;
 
