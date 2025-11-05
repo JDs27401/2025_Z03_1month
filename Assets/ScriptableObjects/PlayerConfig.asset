@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1627c4d621dbc7946b4c4ee813020694, type: 3}
   m_Name: PlayerConfig
   m_EditorClassIdentifier: 
-  health: -750
+  health: 500
   points: 0
   healthPotionPossessed: 0
   possessesKey: 0
