@@ -13,5 +13,6 @@ public class RestartController : MonoBehaviour
         _playerConfig.possessesKey = false;
         _playerConfig.points = 0;
         _playerConfig.collectedCoins = 0;
+        _playerConfig.hasSword = false;
     }
 }
