@@ -62,6 +62,9 @@ TagManager:
   - name: Back Palms
     uniqueID: 2019255431
     locked: 0
+  - name: Checkpoints
+    uniqueID: 3126719975
+    locked: 0
   - name: Collectibles
     uniqueID: 1841263889
     locked: 0
