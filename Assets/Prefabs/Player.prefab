@@ -79,6 +79,7 @@ GameObject:
   - component: {fileID: 4710042351196716181}
   - component: {fileID: 2869600199549553679}
   - component: {fileID: 4800411195627068290}
+  - component: {fileID: 5492112886998703349}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -307,6 +308,19 @@ MonoBehaviour:
   playerConfig: {fileID: 11400000, guid: 94651f61285840544b880226f1ecfcb8, type: 2}
   attackOrigin: {fileID: 4583184349202187608}
   attackRadius: 0.65
+--- !u!114 &5492112886998703349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6576242774061445177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02d32133fc6249a0a9db655773752002, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerConfig: {fileID: 11400000, guid: 94651f61285840544b880226f1ecfcb8, type: 2}
 --- !u!1 &7406108957545188024
 GameObject:
   m_ObjectHideFlags: 0
