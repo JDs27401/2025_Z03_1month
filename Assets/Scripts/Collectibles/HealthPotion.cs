@@ -10,7 +10,7 @@ namespace Collectibles
         protected override void Collect()
         {
             _playerConfig.healthPotionPossessed++;
-            Destroy(this.gameObject);
+            Destroy(this.gameObject.transform.parent.gameObject);
         }
     }
 }

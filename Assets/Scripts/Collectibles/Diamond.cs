@@ -9,7 +9,7 @@ namespace Collectibles
         {
             PlayerPoints playerPoints = FindObjectOfType<PlayerPoints>();
             playerPoints.addPoints(_diamondConfig.pointsAmount);
-            Destroy(this.gameObject);
+            Destroy(this.gameObject.transform.parent.gameObject);
         }
         
     }
