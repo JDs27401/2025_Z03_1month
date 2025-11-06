@@ -15,4 +15,9 @@ public class RestartController : MonoBehaviour
         _playerConfig.collectedCoins = 0;
         _playerConfig.hasSword = false;
     }
+
+    public void Quit()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }

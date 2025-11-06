@@ -10,6 +10,7 @@ public class LoadNextLevel : MonoBehaviour
     [SerializeField] PlayerConfig _playerConfig;
     [SerializeField] public string levelToLoad;
     [SerializeField] public int coinsRequired;
+    [SerializeField] private int currentLevel;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -20,6 +21,19 @@ public class LoadNextLevel : MonoBehaviour
             _playerConfig.possessesKey = false;
             _playerConfig.points = 0;
             _playerConfig.collectedCoins = 0;
+
+            switch (currentLevel)
+            {
+                case 1:
+                    _playerConfig.Level1Finished = true;
+                    break;
+                case 2:
+                    _playerConfig.Level2Finished = true;
+                    break;
+                case 3:
+                    _playerConfig.Level3Finished = true;
+                    break;
+            }
         }
 
     }

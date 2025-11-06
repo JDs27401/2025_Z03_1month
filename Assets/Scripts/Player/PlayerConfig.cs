@@ -14,25 +14,9 @@ namespace Player
         public int collectedCoins;
         public float gravityScale = 4;
         public bool hasSword;
-        public bool Level1Finished {get; set;}
-        public bool Level2Finished {get; set;}
-        public bool Level3Finished {get; set;}
-
-        void Awake()
-        {
-            
-        }
-        // Start is called before the first frame update
-        void Start()
-        {
-            Level1Finished = Level2Finished = Level3Finished = false;
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
+        public bool Level1Finished = false;
+        public bool Level2Finished = false;
+        public bool Level3Finished = false;
 
         public void DealDamage(int damage)
         {

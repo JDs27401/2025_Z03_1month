@@ -1632,7 +1632,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbaa61f6affc0004b8e8430e8d65a2b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerConfig: {fileID: 0}
+  playerConfig: {fileID: 11400000, guid: 94651f61285840544b880226f1ecfcb8, type: 2}
 --- !u!4 &1895516951
 Transform:
   m_ObjectHideFlags: 0

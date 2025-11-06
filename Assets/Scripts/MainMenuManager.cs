@@ -26,6 +26,9 @@ public class MainMenuManager : MonoBehaviour
     public void PlayGame()
     {
         SceneManager.LoadScene("Level1");
+        playerConfig.Level1Finished = false;
+        playerConfig.Level2Finished = false;
+        playerConfig.Level3Finished = false;
     }
 
     public void QuitGame()
