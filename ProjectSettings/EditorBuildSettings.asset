@@ -9,21 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
-    guid: 97f1351fde7c7c24881d51436e25b345
-  - enabled: 1
-    path: Assets/Scenes/LevelSelect.unity
-    guid: a46174d3541bccd47a05b385b40b5073
-  - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: 6e53809777d16ea4d80c17a433bd8519
-  - enabled: 1
-    path: Assets/Scenes/Level2.unity
-    guid: c096f6e01e93d384fb5cd3e12ec4a62c
   - enabled: 1
     path: Assets/Scenes/Level3.unity
     guid: 12162e92a8290ab4693fb36eb94ad478
   - enabled: 1
-    path: Assets/Scenes/Credits.unity
-    guid: 05896be61abefdf40831f5336c2e58d9
+    path: Assets/Scenes/Level2.unity
+    guid: c096f6e01e93d384fb5cd3e12ec4a62c
   m_configObjects: {}

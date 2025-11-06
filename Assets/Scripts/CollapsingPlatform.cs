@@ -38,8 +38,6 @@ public class CollapsingPlatform : MonoBehaviour
     {
         falling = true;
 
-        float elapsed = 0f;
-
         yield return new WaitForSeconds(collapseDelay);
 
         rb.isKinematic = false;
