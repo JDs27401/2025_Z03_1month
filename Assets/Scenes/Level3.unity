@@ -29849,6 +29849,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chest (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4883954147123950212, guid: 854c6f6a94549254d88dad75c08b7312, type: 3}
+      propertyPath: m_SortingLayer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883954147123950212, guid: 854c6f6a94549254d88dad75c08b7312, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1841263889
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32875,7 +32883,7 @@ Tilemap:
       - {fileID: 886172374, guid: df4231c786cdd3441a2ac3b278e8c374, type: 3}
       - {fileID: -1145141766, guid: c8e1f49597581724f898a748f6d1cd3c, type: 3}
       - {fileID: -1407314556, guid: fdce1f9daf498f44bbe2e1eab25ea467, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 28, y: -50, z: 0}
@@ -35947,6 +35955,71 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &1563939946
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 144287253741844632, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_Name
+      value: SwordCollectible
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989986101733616295, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723242407983431433, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_SortingLayer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723242407983431433, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1430292739
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bef5140343b35c74fbec671f0aa90d08, type: 3}
 --- !u!1 &1567004306
 GameObject:
   m_ObjectHideFlags: 0
@@ -37460,6 +37533,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chest
       objectReference: {fileID: 0}
+    - target: {fileID: 4883954147123950212, guid: 854c6f6a94549254d88dad75c08b7312, type: 3}
+      propertyPath: m_SortingLayer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883954147123950212, guid: 854c6f6a94549254d88dad75c08b7312, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1841263889
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37671,3 +37752,4 @@ SceneRoots:
   - {fileID: 1140327351}
   - {fileID: 821085135}
   - {fileID: 474256138}
+  - {fileID: 1563939946}
