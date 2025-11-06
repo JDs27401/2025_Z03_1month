@@ -12,6 +12,10 @@ public class PlayerDeath : MonoBehaviour
     
     [SerializeField] private PlayerConfig player;
 
+    private GameObject playerObj;
+
+    private Animator animator;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -23,6 +27,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if (transform.position.y < deathY)
         {
+            playerObj = gameObject;
             GameOver(gameObject, GameOverPanel);
         }
         Debug.Log(player.health);
@@ -32,6 +37,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Spike"))
         {
+            playerObj = gameObject;
             GameOver(gameObject, GameOverPanel);
         }
         
@@ -47,6 +53,7 @@ public class PlayerDeath : MonoBehaviour
             
             if (player.health <= 0)
             {
+                playerObj = gameObject;
                 GameOver(gameObject, GameOverPanel);
             }
         }
@@ -56,7 +63,12 @@ public class PlayerDeath : MonoBehaviour
     // public static void GameOver(GameObject player, GameObject gameOverPanel)
     private void GameOver(GameObject player, GameObject gameOverPanel)
     {
-        Destroy(player);
+        player.GetComponent<Animator>().Play("player_death_animation");
         gameOverPanel.SetActive(true);
+    }
+
+    private void OnFinishDeathAnimation()
+    {
+        Destroy(playerObj);
     }
 }
