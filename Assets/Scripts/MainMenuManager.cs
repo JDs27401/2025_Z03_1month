@@ -1,16 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
-    public void GoToSettings()
-    {
-        Debug.Log("Go to Settings");
-        SceneManager.LoadScene("Settings");
-    }
-
+    [SerializeField] private PlayerConfig playerConfig;
+    
     public void GoToCredits()
     {
         SceneManager.LoadScene("Credits");
