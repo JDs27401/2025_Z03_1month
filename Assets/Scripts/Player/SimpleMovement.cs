@@ -23,6 +23,9 @@ public class SimpleMovement : MonoBehaviour
     [SerializeField] private float dashTime = 0.2f;
     [SerializeField] private float dashCooldown = 2f;
     
+    [SerializeField] private bool canDash;
+    [SerializeField] private bool canDoubleJump;
+    
     //used for Player Sprite flipping on X axis
     private SpriteRenderer _sr; 
     
@@ -76,14 +79,14 @@ public class SimpleMovement : MonoBehaviour
                 _rb.velocity = new Vector2(_rb.velocity.x, jumpForce);
             }
 
-            if (_doubleJump && !IsGrounded())
+            if (_doubleJump && !IsGrounded() && canDoubleJump)
             {
                 _rb.velocity = new Vector2(_rb.velocity.x, jumpForce);
                 _doubleJump = false;
             }
         }
             
-        if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetButton("Horizontal") && _canDash) //fix for dashing in place
+        if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetButton("Horizontal") && _canDash && canDash) //fix for dashing in place
         {
             StartCoroutine(Dash());
         }
