@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 882017112352931985}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PatrollingEnemy_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 7263629877298945844}
   - component: {fileID: 6784197296354124297}
   - component: {fileID: 2871305903798398641}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Enemy_01
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -65,7 +65,7 @@ Transform:
   m_GameObject: {fileID: 2696201674717111861}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.805752, y: -1.6586292, z: 0.02782124}
+  m_LocalPosition: {x: -2.41, y: -12.31, z: 0.02782124}
   m_LocalScale: {x: 2.3332, y: 2.3332, z: 2.3332}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -110,7 +110,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1430292739
-  m_SortingLayer: 8
+  m_SortingLayer: 9
   m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: d4bd848a29168974a85332906c2bb650, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -138,6 +138,7 @@ MonoBehaviour:
   speed: 1
   pointA: {fileID: 5021931417811440933}
   pointB: {fileID: 7257560571418039852}
+  damage: 250
 --- !u!68 &6008552265342120713
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -170,7 +171,7 @@ EdgeCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.16}
+  m_Offset: {x: 0, y: 0.188}
   m_EdgeRadius: 0
   m_Points:
   - {x: -0.080387235, y: 0}
@@ -211,8 +212,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0021682708, y: 0.016260125}
-  m_Size: {x: 0.3139839, y: 0.26411957}
+  m_Offset: {x: 0.02, y: -0.01}
+  m_Size: {x: 0.41257483, y: 0.36030567}
   m_Direction: 1
 --- !u!50 &6784197296354124297
 Rigidbody2D:
@@ -271,7 +272,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7257560571418039852}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PointB
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,7 +288,7 @@ Transform:
   m_GameObject: {fileID: 2774470988994642159}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.8057518, y: -1.6469629, z: -0.02505976}
+  m_LocalPosition: {x: -0.752, y: -12.535, z: -0.02505976}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -302,7 +303,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5021931417811440933}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PointA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -318,7 +319,7 @@ Transform:
   m_GameObject: {fileID: 6472608167017920972}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.805752, y: -1.6469629, z: -0.02505976}
+  m_LocalPosition: {x: -5.176, y: -12.602, z: -0.02505976}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

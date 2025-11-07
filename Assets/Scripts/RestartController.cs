@@ -14,6 +14,7 @@ public class RestartController : MonoBehaviour
         _playerConfig.points = 0;
         _playerConfig.collectedCoins = 0;
         _playerConfig.hasSword = false;
+        _playerConfig.health = 500;
     }
 
     public void Quit()
