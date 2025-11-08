@@ -30,7 +30,7 @@ public class PlayerDeath : MonoBehaviour
             playerObj = gameObject;
             GameOver(gameObject, GameOverPanel);
         }
-        Debug.Log(player.health);
+        // Debug.Log(player.health);
     }
 
     void OnCollisionEnter2D(Collision2D collision)

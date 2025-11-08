@@ -47,15 +47,29 @@ public class LevelSelectManager : MonoBehaviour
     public void SelectLevel1()
     {
         SceneManager.LoadScene("Level1");
+        ClearPlayerStats();
     }
     
     public void SelectLevel2()
     {
         SceneManager.LoadScene("Level2");
+        ClearPlayerStats();
     }
     
     public void SelectLevel3()
     {
         SceneManager.LoadScene("Level3");
+        ClearPlayerStats();
+    }
+
+    private void ClearPlayerStats()
+    {
+        playerConfig.possessesKey = false;
+        playerConfig.points = 0;
+        playerConfig.collectedCoins = 0;
+        playerConfig.hasSword = false;
+        playerConfig.health = 500;
+        playerConfig.healthPotionPossessed = 1;
+        Time.timeScale = 1f;
     }
 }

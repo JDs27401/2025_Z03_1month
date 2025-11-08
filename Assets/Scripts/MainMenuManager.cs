@@ -29,6 +29,14 @@ public class MainMenuManager : MonoBehaviour
         playerConfig.Level1Finished = false;
         playerConfig.Level2Finished = false;
         playerConfig.Level3Finished = false;
+        
+        playerConfig.possessesKey = false;
+        playerConfig.points = 0;
+        playerConfig.collectedCoins = 0;
+        playerConfig.hasSword = false;
+        playerConfig.health = 500;
+        playerConfig.healthPotionPossessed = 1;
+        Time.timeScale = 1f;
     }
 
     public void QuitGame()

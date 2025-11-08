@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 500
   points: 0
-  healthPotionPossessed: 2
+  healthPotionPossessed: 1
   possessesKey: 0
   collectedCoins: 0
   gravityScale: 4
-  hasSword: 0
+  hasSword: 1
   Level1Finished: 0
   Level2Finished: 0
   Level3Finished: 0

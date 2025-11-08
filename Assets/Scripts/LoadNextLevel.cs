@@ -26,11 +26,9 @@ public class LoadNextLevel : MonoBehaviour
             {
                 case 1:
                     _playerConfig.Level1Finished = true;
-                    break;
-                case 2:
                     _playerConfig.Level2Finished = true;
                     break;
-                case 3:
+                case 2:
                     _playerConfig.Level3Finished = true;
                     break;
             }
