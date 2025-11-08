@@ -29,11 +29,11 @@ public class HudController : MonoBehaviour
 
     private void UpdateHUD()
     {
-        if (playerConfig == null) return;
+        if (ReferenceEquals(playerConfig, null)) return;
         
         healthSlider.value = playerConfig.health;
         coins.text = playerConfig.collectedCoins.ToString();
-        points.text = playerConfig.points.ToString();
+        points.text = "Pts: " + playerConfig.points.ToString();
         potions.text = playerConfig.healthPotionPossessed.ToString();
         
         keyIcon.enabled = playerConfig.possessesKey;
