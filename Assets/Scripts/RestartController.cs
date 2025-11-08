@@ -15,10 +15,13 @@ public class RestartController : MonoBehaviour
         _playerConfig.collectedCoins = 0;
         _playerConfig.hasSword = false;
         _playerConfig.health = 500;
+        _playerConfig.healthPotionPossessed = 1;
+        Time.timeScale = 1f;
     }
 
     public void Quit()
     {
         SceneManager.LoadScene("MainMenu");
+        Time.timeScale = 1f;
     }
 }
