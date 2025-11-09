@@ -15,6 +15,9 @@ public class PlayerDeath : MonoBehaviour
     private GameObject playerObj;
 
     private Animator animator;
+    
+    private bool canTakeDamage = true;
+    private float IframeDuration = 2f;
 
     // Start is called before the first frame update
     void Start()
@@ -47,9 +50,12 @@ public class PlayerDeath : MonoBehaviour
             {
                 return;
             }
+
+            if (!canTakeDamage) return;
             
             player.DealDamage(collision.gameObject.GetComponent<PatrollingEnemy>().GetDamage());
             Debug.Log(player.health);
+            StartCoroutine(IFrame());
             
             if (player.health <= 0)
             {
@@ -70,5 +76,12 @@ public class PlayerDeath : MonoBehaviour
     private void OnFinishDeathAnimation()
     {
         Destroy(playerObj);
+    }
+
+    private IEnumerator IFrame()
+    {
+        canTakeDamage = false;
+        yield return new WaitForSeconds(IframeDuration);
+        canTakeDamage = true;
     }
 }

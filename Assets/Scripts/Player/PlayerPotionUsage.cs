@@ -12,9 +12,9 @@ namespace Player
 
         private void Update()
         {
-            if (playerConfig.healthPotionPossessed > 1)
+            if (playerConfig.healthPotionPossessed >= 1)
             {
-                if (Input.GetKeyDown(KeyCode.Alpha1) && Time.time >= nextUsage && playerConfig.health < 500)
+                if (Input.GetKeyDown(KeyCode.J) && Time.time >= nextUsage && playerConfig.health < 500)
                 {
                     nextUsage = Time.time + healthPotionCooldown;
                     playerConfig.health += 250;
